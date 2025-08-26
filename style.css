@@ -1,0 +1,93 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: rgb(238, 238, 236);
+}
+
+header {
+    position: static;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    z-index: 1;
+    background-color: burlywood;
+    color: azure;
+    height: 130px;
+}
+
+header nav a{
+    padding: 5px 15px;
+    background-color: black;
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+#historia {
+    width: 95%;
+    background-color: rgb(251, 232, 209);
+    margin: 0 auto;
+    height: 20rem;
+    
+}
+#historia h3{
+    text-align: center;
+    padding: 10px;
+    color: rgb(84, 49, 49);
+    font-size: 20px;
+}
+#historia ul li {
+    padding: 5px;
+    font-size: 18px;
+}
+
+
+
+
+.Cards-container {
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px; /* espaço entre os cards */
+    margin-top: 15px;   
+    width: 95%;
+    height: 60rem;
+    background-color: rgb(251, 232, 209);
+}
+
+.Cards {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    height: 300px;
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    text-align:center ;
+    justify-content: center;
+    margin: 3rem 8rem;
+}
+
+.Cards:hover {
+    transform: translateY(-5px);
+}
+
+.Cards img {
+    width: 80%;
+    height: auto;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+h3{
+    font-size: 30px;
+    text-align: center;
+    margin: 60px;
+    color: rgb(84, 49, 49);
+}
+
+
+
