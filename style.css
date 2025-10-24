@@ -59,8 +59,8 @@ header nav a{
 .Cards {
     display: flex;
     flex-direction: column;
-    width: 200px;
-    height: 300px;
+    width: 100px;
+    height: 200px;
     background: #fff;
     padding: 40px;
     border-radius: 12px;
@@ -87,6 +87,12 @@ h3{
     text-align: center;
     margin: 60px;
     color: rgb(84, 49, 49);
+}
+
+#Ler{
+    width: 80%;
+    margin: auto;
+    padding: 10px;
 }
 
 
