@@ -1,99 +1,421 @@
-body {
+/* Estilo anos 90 - Retro, vibrante e ousado! */
+* {
     margin: 0;
     padding: 0;
-    background-color: rgb(238, 238, 236);
+    box-sizing: border-box;
 }
 
+body {
+    background-color: #1a0b2e;
+    background-image: 
+        radial-gradient(circle at 20% 50%, #4a1a6b 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, #2d0b4a 0%, transparent 50%),
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 0, 255, 0.03) 10px, rgba(255, 0, 255, 0.03) 20px);
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', cursive, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Efeito de estática de TV anos 90 - sutil */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(0deg, 
+        rgba(0,0,0,0.03) 0px, 
+        rgba(255,255,255,0.03) 1px, 
+        rgba(0,0,0,0.03) 2px,
+        transparent 3px,
+        transparent 5px);
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Header - estilo neon retro */
 header {
-    position: static;
+    background: linear-gradient(135deg, #ff00ff, #ff6b6b, #ffd93d);
+    padding: 30px 20px;
+    border: 8px solid #00ffff;
+    border-radius: 50px 50px 0 0;
+    box-shadow: 
+        0 0 30px rgba(255, 0, 255, 0.5),
+        inset 0 0 30px rgba(0, 255, 255, 0.3),
+        10px 10px 0 #000;
+    margin-bottom: 40px;
+    transform: rotate(-1deg);
+    position: relative;
+}
+
+header::after {
+    content: '★ ✦ ★';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000;
+    color: #ffd93d;
+    padding: 5px 20px;
+    border: 3px solid #ff00ff;
+    font-size: 14px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px #ff00ff;
+}
+
+header h1 {
+    font-size: 3.5em;
     text-align: center;
+    color: #ffffff;
+    text-shadow: 
+        4px 4px 0 #ff00ff,
+        8px 8px 0 #00ffff,
+        12px 12px 0 #ff6b6b,
+        0 0 20px rgba(255, 0, 255, 0.5);
+    font-family: 'Comic Sans MS', cursive;
+    letter-spacing: 5px;
+    transform: rotate(1deg);
+    animation: glitch 3s infinite;
+}
+
+@keyframes glitch {
+    0%, 90%, 100% { transform: rotate(1deg) skew(0deg); }
+    92% { transform: rotate(1deg) skew(5deg); }
+    94% { transform: rotate(1deg) skew(-5deg); }
+    96% { transform: rotate(1deg) skew(3deg); }
+}
+
+/* Navegação - estilo banner de site antigo */
+nav {
     display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    z-index: 1;
-    background-color: burlywood;
-    color: azure;
-    height: 130px;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
 }
 
-header nav a{
-    padding: 5px 15px;
-    background-color: black;
-    color: white;
-    margin: 0 10px;
+nav a {
+    background: #000;
+    color: #00ffff;
+    padding: 12px 30px;
+    border: 4px solid #ff00ff;
+    border-radius: 30px;
     text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2em;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-family: 'Comic Sans MS', cursive;
+    transition: all 0.3s ease;
+    box-shadow: 5px 5px 0 #ff6b6b;
+    text-shadow: 0 0 10px #00ffff;
 }
 
-#historia {
-    width: 95%;
-    background-color: rgb(251, 232, 209);
-    margin: 0 auto;
-    height: 20rem;
-    
+nav a:hover {
+    background: #ff00ff;
+    color: #fff;
+    border-color: #00ffff;
+    box-shadow: 0 0 30px #ff00ff, 5px 5px 0 #000;
+    transform: scale(1.05) rotate(-2deg);
 }
-#historia h3{
+
+/* Seções com bordas retrô */
+section {
+    background: rgba(0, 0, 0, 0.85);
+    border: 6px solid #ff00ff;
+    border-radius: 30px;
+    padding: 30px;
+    margin: 30px 0;
+    box-shadow: 
+        15px 15px 0 #00ffff,
+        inset 0 0 50px rgba(255, 0, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+section::before {
+    content: '✦';
+    position: absolute;
+    top: -20px;
+    left: 30px;
+    font-size: 30px;
+    color: #ffd93d;
+    text-shadow: 0 0 20px #ffd93d;
+}
+
+section::after {
+    content: '✦';
+    position: absolute;
+    top: -20px;
+    right: 30px;
+    font-size: 30px;
+    color: #ffd93d;
+    text-shadow: 0 0 20px #ffd93d;
+}
+
+/* Títulos */
+h3 {
+    font-size: 2.5em;
+    color: #ffd93d;
+    text-shadow: 
+        3px 3px 0 #ff00ff,
+        6px 6px 0 #00ffff,
+        0 0 30px rgba(255, 217, 61, 0.3);
+    font-family: 'Comic Sans MS', cursive;
     text-align: center;
-    padding: 10px;
-    color: rgb(84, 49, 49);
-    font-size: 20px;
+    margin: 20px 0 30px 0;
+    letter-spacing: 5px;
+    position: relative;
+    display: inline-block;
+    padding: 0 30px;
+    left: 50%;
+    transform: translateX(-50%);
 }
-#historia ul li {
-    padding: 5px;
-    font-size: 18px;
+
+h3::before {
+    content: '≫ ';
+    color: #ff00ff;
+}
+h3::after {
+    content: ' ≪';
+    color: #ff00ff;
 }
 
+h4 {
+    font-size: 1.3em;
+    color: #00ffff;
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    margin-bottom: 15px;
+    font-family: 'Comic Sans MS', cursive;
+}
 
+/* Lista estilo anos 90 */
+ul {
+    list-style: none;
+    padding: 0;
+}
 
+ul li {
+    color: #ffffff;
+    font-size: 1.1em;
+    padding: 12px 20px;
+    margin: 8px 0;
+    background: rgba(255, 0, 255, 0.1);
+    border-left: 8px solid #00ffff;
+    border-radius: 0 15px 15px 0;
+    font-family: 'Comic Sans MS', cursive;
+    transition: all 0.3s ease;
+    position: relative;
+}
 
+ul li::before {
+    content: '►';
+    color: #ffd93d;
+    margin-right: 15px;
+    font-size: 1.2em;
+}
+
+ul li:hover {
+    background: rgba(255, 0, 255, 0.25);
+    border-left-color: #ffd93d;
+    transform: translateX(10px);
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.2);
+}
+
+/* Container de cards - grid com estilo de banner */
 .Cards-container {
-    margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px; /* espaço entre os cards */
-    margin-top: 15px;   
-    width: 95%;
-    height: 60rem;
-    background-color: rgb(251, 232, 209);
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
 }
 
 .Cards {
-    display: flex;
-    flex-direction: column;
-    width: 100px;
-    height: 200px;
-    background: #fff;
-    padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
-    text-align:center ;
-    justify-content: center;
-    margin: 3rem 8rem;
+    background: linear-gradient(145deg, #1a0b2e, #2d0b4a);
+    border: 5px solid #00ffff;
+    border-radius: 30px;
+    padding: 20px 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 
+        8px 8px 0 #ff00ff,
+        0 0 20px rgba(0, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de brilho nos cards */
+.Cards::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,0,255,0.1) 0%, transparent 70%);
+    animation: shimmer 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes shimmer {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
 .Cards:hover {
-    transform: translateY(-5px);
+    transform: scale(1.05) rotate(-2deg);
+    border-color: #ffd93d;
+    box-shadow: 
+        12px 12px 0 #ff00ff,
+        0 0 50px rgba(255, 0, 255, 0.4),
+        0 0 80px rgba(0, 255, 255, 0.2);
 }
 
 .Cards img {
-    width: 80%;
+    width: 100%;
+    max-width: 180px;
     height: auto;
-    border-radius: 8px;
-    margin: 0 auto;
+    border: 4px solid #ff00ff;
+    border-radius: 20px;
+    box-shadow: 5px 5px 0 #00ffff;
+    transition: all 0.3s ease;
+    margin: 10px 0;
 }
 
-h3{
-    font-size: 30px;
-    text-align: center;
-    margin: 60px;
-    color: rgb(84, 49, 49);
+.Cards:hover img {
+    border-color: #ffd93d;
+    box-shadow: 8px 8px 0 #ff00ff;
+    transform: scale(1.05);
 }
 
-#Ler{
-    width: 80%;
-    margin: auto;
-    padding: 10px;
+.Cards h4 {
+    font-size: 1em;
+    color: #ffd93d;
+    text-shadow: 0 0 20px rgba(255, 217, 61, 0.3);
+    min-height: 50px;
 }
 
+/* Seção "Por que Ler?" */
+#Ler p {
+    color: #e0d0f0;
+    font-size: 1.3em;
+    line-height: 1.8;
+    padding: 20px;
+    background: rgba(255, 0, 255, 0.05);
+    border: 3px dashed #ff00ff;
+    border-radius: 20px;
+    font-family: 'Comic Sans MS', cursive;
+    text-align: justify;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
 
+#Ler p::first-letter {
+    font-size: 3em;
+    color: #ffd93d;
+    text-shadow: 3px 3px 0 #ff00ff;
+    float: left;
+    margin-right: 10px;
+    font-family: 'Comic Sans MS', cursive;
+}
 
+/* Elementos decorativos - GIFs animados estilo 90 */
+.Cards::after {
+    content: '✨';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 20px;
+    animation: sparkle 1.5s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    50% { opacity: 0.5; transform: scale(1.5) rotate(180deg); }
+}
+
+/* Scrollbar estilo 90 */
+::-webkit-scrollbar {
+    width: 18px;
+    background: #1a0b2e;
+}
+
+::-webkit-scrollbar-track {
+    border: 3px solid #ff00ff;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#ff00ff, #00ffff);
+    border-radius: 10px;
+    border: 2px solid #ffd93d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(#ffd93d, #ff00ff);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+    
+    nav a {
+        font-size: 0.9em;
+        padding: 8px 15px;
+    }
+    
+    .Cards-container {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 20px;
+    }
+    
+    h3 {
+        font-size: 1.8em;
+    }
+    
+    section {
+        padding: 20px;
+    }
+}
+
+/* Efeito de "Under Construction" - gif animado mental */
+@keyframes construction {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Links com estilo de visitado */
+a:visited {
+    color: #ff6b6b;
+}
+
+/* Seleção de texto estilo 90 */
+::selection {
+    background: #ff00ff;
+    color: #ffd93d;
+    text-shadow: 2px 2px 0 #000;
+}
+
+/* Borda animada nos cards */
+.Cards {
+    animation: borderPulse 2s ease-in-out infinite;
+}
+
+@keyframes borderPulse {
+    0%, 100% { border-color: #00ffff; }
+    50% { border-color: #ff00ff; }
+}
+
+/* Gradiente de fundo da página tipo padrão de site 90 */
+body {
+    animation: bgPulse 10s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+    0%, 100% { background-color: #1a0b2e; }
+    50% { background-color: #0b1a2e; }
+}
